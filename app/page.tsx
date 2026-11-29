@@ -5,12 +5,13 @@ import selectorObjects from "./selectorObjects.json";
 import Logo from './logo'
 import Welcome from "./welcome";
 import Search from "./search";
+import TagSearch from "./tagSearch"
 import Selector from "./selector";
 import Information from "./information";
 import SongCard from "./songCard";
 import Podcast from "./podcast";
 import episodes from "./episodes.json";
-import { latest, versions, composers, adaptations, personalTags, releaseTags, releaseFourColTags, releaseFourColTagsYear, threeColTags, fourColTags, perfThreeColTags, perfFourColTags, songCredits, medleyCredits, medleyComposerCredits, styleTags, specialTags, performances, performanceTags, composerCredits, artistCreditsA, artistCreditsB, getArtist, yearCredits } from "./actions";
+import { tags, latest, versions, composers, adaptations, personalTags, releaseTags, releaseFourColTags, releaseFourColTagsYear, threeColTags, fourColTags, perfThreeColTags, perfFourColTags, songCredits, medleyCredits, medleyComposerCredits, styleTags, specialTags, performances, performanceTags, composerCredits, artistCreditsA, artistCreditsB, getArtist, yearCredits } from "./actions";
 import ArtistTable from "./artistTable";
 import ComposerTable from "./composerTable";
 import YearTable from "./yearTable";
@@ -35,6 +36,8 @@ export default function Home() {
   const [seeNiceTry, setSeeNiceTry] = useState(false);
   const [latestSwitch, setLatestSwitch] = useState(0);
   const [latestSelect, setLatestSelect] = useState<string>();
+  const [podcastSwitch, setPodcastSwitch] = useState(0);
+  const [podcastSelect, setPodcastSelect] = useState<string>();
   const [seeSongCard, setSeeSongCard] = useState(false);
   const [mediaSelect, setMediaSelect] = useState<string>();
   const [episode, setEpisode] = useState<{}>();
@@ -43,7 +46,10 @@ export default function Home() {
   const [seeLogo, setSeeLogo] = useState(true);
   const [seeSearch, setSeeSearch] = useState(true);
   const [query, setQuery] = useState("");
+  const [seeTagSearch, setSeeTagSearch] = useState(true);
+  const [tagQuery, setTagQuery] = useState("");
   const [version, setVersion] = useState<any>([versionObject]);
+  const [tagPromise, setTagPromise] = useState<any>([]);
   const [latestPromise, setLatestPromise] = useState<any>([]);
   const [versionPromise, setVersionPromise] = useState<any>([]);
   const [composerPromise, setComposerPromise] = useState<any>([]);
@@ -92,6 +98,12 @@ export default function Home() {
     const {value} = event.target;
     setQuery(value);
     setSeeSearch(true);
+  };
+
+   const handleOnTagSearch = (event: any) => {
+    const {value} = event.target;
+    setTagQuery(value);
+    setSeeTagSearch(true);
   };
 
   function optionGenerator(id: number) {
@@ -263,6 +275,7 @@ export default function Home() {
     setSeePerfFourColTable(false);
     setSeeFourColTable(false);
     setSeeReleaseFourColTable(false);
+    setSeeIntroduction(false);
 
     if (tableRef.current != null) {
       tableRef.current.scrollIntoView({ behavior: "smooth" });
@@ -352,18 +365,19 @@ export default function Home() {
   function handleMediaSelect(event: any, link: string, id: number) {
 
     setMediaSwitch(id)
+    setMediaSelect(link.replace(/(?:http:\/\/)?(?:www\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?)?(?:.+)v=(.+)/g, 'https://www.youtube.com/embed/$1').slice(8));
   
-    const ep = episodes.filter(ep => ep.id === id)
+    /* const ep = episodes.filter(ep => ep.id === id) */
     
    /*  link.indexOf("embed") ?
       (setMediaSelect(link), setEpisode(ep[0]))
     : setMediaSelect(link.replace(/(?:http:\/\/)?(?:www\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?)?(?:.+)v=(.+)/g, 'https://www.youtube.com/embed/$1').slice(8));
  */
-    if (link.includes("videoseries")) {
+    /* if (link.includes("videoseries")) {
       return (setMediaSelect(link), setEpisode(ep[0]))
     } else {
       return setMediaSelect(link.replace(/(?:http:\/\/)?(?:www\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?)?(?:.+)v=(.+)/g, 'https://www.youtube.com/embed/$1').slice(8));
-    };
+    }; */
   };
 
   function handleLatestSelect(event: any, link: string, id: number) {
@@ -371,6 +385,14 @@ export default function Home() {
     setLatestSwitch(id)
     setLatestSelect(link.replace(/(?:http:\/\/)?(?:www\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?)?(?:.+)v=(.+)/g, 'https://www.youtube.com/embed/$1').slice(8));
     
+  };
+
+  function handlePodcastSelect(event: any, link: string, id: number) {
+
+    const ep = episodes.filter(ep => ep.id === id)
+
+    setPodcastSwitch(id)
+    setPodcastSelect(link), setEpisode(ep[0])
   };
 
   function handleSongChange(event: any, id: number, song_id: number, title: any, year: any, artist_a: any, artist_a_id: number, artist_b: any, artist_b_id: number ) {
@@ -393,6 +415,7 @@ export default function Home() {
      setSpecialTagPromise(specialTags(id));
      setPerformancePromise(performances(id));
      setPerformanceTagPromise(performanceTags(id));
+     setSeeSongCard(true);
 
      if (songCardRef.current != null) {
       songCardRef.current.scrollIntoView({ behavior: "smooth" });
@@ -400,6 +423,66 @@ export default function Home() {
   };
 
   function handleSearchChange(event: any, id: number, song_id: number, title: any, year: any, artist_a: any, artist_a_id: number, artist_b: any, artist_b_id: number ) {
+  
+    setVersion({... version,  "id": id,
+    "song_id": song_id,
+    "title": title,
+    "year": year,
+    "artist_a": artist_a,
+    "artist_a_id": artist_a_id,
+    "artist_b": artist_b,
+    "artist_b_id": artist_b_id
+    });
+    
+    setAdaptationPromise(adaptations(song_id));
+    setComposerPromise(composers(id));
+    setPersonalTagPromise(personalTags(id));
+    setReleaseTagPromise(releaseTags(id));
+    setStyleTagPromise(styleTags(id));
+    setSpecialTagPromise(specialTags(id));
+    setPerformancePromise(performances(id));
+    setPerformanceTagPromise(performanceTags(id));
+    
+    
+    const newSelections: any = selections.map((selector: any, i: number) => {
+      if (i === 0) {
+        return {...selector, isBold: true, isSelected: true, selected: { 
+    "id": id,
+    "song_id": song_id,
+    "title": title,
+    "year": year,
+    "artist_a": artist_a,
+    "artist_a_id": artist_a_id,
+    "artist_b": artist_b,
+    "artist_b_id": artist_b_id
+    }, artistA: { "id": artist_a_id, "artist": artist_a, "matches": optionGenerator(artist_a_id)}, artistB: { "id": artist_b_id, "artist": artist_b, "matches": optionGenerator(artist_b_id) }};
+      } else if (i === 1) {
+        return {...selector, isBold: true, isSelected: false, selected: {}, isOptions: true, options: optionGenerator(artist_b_id), artistA: {}, artistB: {}};
+      }
+      return {...selector, isBold: true, isOptions: false, isSelected: false, options: {}, selected: {}, artistA: {}, artistB: {}} 
+    });
+
+    setSelections(newSelections);
+    setSeeInstructions(true);
+    setQuery("")
+    setTagQuery("")
+    setSeeSelector(true);
+    setSeeCongratulations(false);
+    setSeeNiceTry(false);
+    setSeeIntroduction(false);
+    setSeeSearch(false);
+    setSwap(false);
+    setSeePodcast(false);
+    setSeeSongCard(true);   
+    setSeeNetwork(true);
+    setSeeLatest(false);
+
+    if (searchRef.current != null) {
+      searchRef.current.scrollIntoView({ behavior: "smooth" });
+    }; 
+  };
+  
+  /* function handleTagSearchChange(event: any, id: number, song_id: number, title: any, year: any, artist_a: any, artist_a_id: number, artist_b: any, artist_b_id: number ) {
   
     setVersion({... version,  "id": id,
     "song_id": song_id,
@@ -456,7 +539,7 @@ export default function Home() {
     if (searchRef.current != null) {
       searchRef.current.scrollIntoView({ behavior: "smooth" });
     }; 
-  };
+  }; */
   
   function handleSwapArtist(event: any, boxId: number) {
 
@@ -519,11 +602,12 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    handleMediaSelect(event, "https://www.youtube.com/embed/videoseries?si=c-4sexGFTvDxoOJX&amp;list=PLUvuNUVErMXI", 6)
+    handlePodcastSelect(event, "https://www.youtube.com/embed/videoseries?si=c-4sexGFTvDxoOJX&amp;list=PLUvuNUVErMXI", 6)
   }, [])
 
   useEffect(() => {
   setVersionPromise(versions());
+  setTagPromise(tags())
   setLatestPromise(latest());
   }, [])
 
@@ -550,8 +634,6 @@ export default function Home() {
   }, [seeCongratulations]);
 
 
-
-
   return (
   
   <div>
@@ -563,9 +645,13 @@ export default function Home() {
         <div className="search" ref={searchRef}>
           <form id="search" >
             <label>
-              <input className="searchField" type="text" placeholder="Search artist or song" 
+              <input className="searchField" type="text" placeholder="Search artist, song or year" 
                 value={query} 
                 onChange={handleOnSearch}>
+              </input>
+              <input className="searchField" type="text" placeholder="Search tag" 
+                value={tagQuery} 
+                onChange={handleOnTagSearch}>
               </input>
             </label>
             <br />
@@ -576,6 +662,15 @@ export default function Home() {
           versionPromise={versionPromise}
           query={query}
           handleSearchChange={handleSearchChange}
+          />
+        </div>}
+        {seeTagSearch && <div className="searchResults">
+          <TagSearch 
+          tagPromise={tagPromise}
+          tagQuery={tagQuery}
+          /* handleSearchChange={handleTagSearchChange} */
+          handleFourTag={handleFourTag}
+          handleTag={handleTag}
           />
         </div>}
         {seeIntroduction &&
@@ -627,14 +722,6 @@ export default function Home() {
           <NetworkGraph 
           selections={selections}
           />
-        </div>}
-        {seePodcast && 
-        <div>
-          <Podcast 
-          episode={episode}
-          handleMediaSelect={handleMediaSelect}
-          mediaSelect={mediaSelect}
-          mediaSwitch={mediaSwitch}/>
         </div>}
         {seeSongCard && 
         <div ref={songCardRef}>
@@ -721,6 +808,14 @@ export default function Home() {
          handleYear={handleYear}
          handlePerfThreeTag={handlePerfThreeTag}
          />}
+         {seePodcast && 
+        <div>
+          <Podcast 
+          episode={episode}
+          handlePodcastSelect={handlePodcastSelect}
+          podcastSelect={podcastSelect}
+          podcastSwitch={podcastSwitch}/>
+        </div>}
          {seeLatest && <div>
           <Latest 
           latestPromise={latestPromise}

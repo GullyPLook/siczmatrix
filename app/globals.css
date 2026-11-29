@@ -545,6 +545,7 @@ iframe {
   font-size: small;
 }
 
+
 .releaseTags {
   margin-right: 3px;
   padding: 0px 8px;
@@ -628,20 +629,6 @@ iframe {
 
 }
 
-.crossoverTable {
-  padding: 2px 8px 2px 8px;
-  border-radius: 16px 16px 0px 0px;
-  background-color: rgb(39, 179, 58);
-  color: rgb(41, 48, 88);
-}
-
-.crossoverLeftTable {
-  padding: 2px 8px 2px 8px;
-  border-radius: 16px 16px 0px 0px;
-  background-color: rgb(26, 32, 66);
-  color: rgb(39, 179, 58);
-}
-
 .latestTable {
   padding: 3px 8px 2px 8px;
   border-radius: 16px 16px 0px 0px;
@@ -678,6 +665,19 @@ iframe {
   color: rgb(41, 48, 88);
 }
 
+.relationTable {
+  padding: 2px 8px 2px 8px;
+  border-radius: 16px 16px 0px 0px;
+  background-color: rgb(39, 179, 58);
+  color: rgb(26, 32, 66)
+}
+
+.relationLeftTable {
+  padding: 2px 8px 2px 8px;
+  border-radius: 16px 16px 0px 0px;
+  background-color: rgb(26, 32, 66);
+  color: rgb(39, 179, 58);
+}
 .subjectTable {
   padding: 2px 8px 2px 8px;
   border-radius: 16px 16px 0px 0px;
@@ -804,7 +804,7 @@ iframe {
   scrollbar-color: rgb(41, 48, 88)  transparent;
   scrollbar-width: thick;
   scrollbar-gutter: auto; 
-  border: 2px, solid, rgb(39, 179, 58);
+  /* border: 2px, solid, rgb(39, 179, 58); */
   margin-bottom: 10px;
   border-radius: 0 6px 6px 6px;
 }

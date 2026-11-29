@@ -12,9 +12,9 @@ export default function Podcast(props: any) {
           <button 
             key={eps.id}
             id={eps.id.toString()}
-            style={props.mediaSwitch === eps.id ? { opacity: 1} : {opacity: 0.3}}
+            style={props.podcastSwitch === eps.id ? { opacity: 1} : {opacity: 0.3}}
             className="liveSwitch"
-            onClick={(event) => props.handleMediaSelect(event, eps.link, eps.id)}>
+            onClick={(event) => props.handlePodcastSelect(event, eps.link, eps.id)}>
               <strong><i>{eps.id}</i></strong>
           </button>
         )
@@ -24,9 +24,9 @@ export default function Podcast(props: any) {
           <button 
             key={eps.id}
             id={eps.id.toString()}
-            style={props.mediaSwitch === eps.id ? { opacity: 1} : {opacity: 0.3}}
+            style={props.podcastSwitch === eps.id ? { opacity: 1} : {opacity: 0.3}}
             className="liveSwitch"
-            onClick={(event) => props.handleMediaSelect(event, eps.link, eps.id)}>
+            onClick={(event) => props.handlePodcastSelect(event, eps.link, eps.id)}>
               <strong><i>{eps.id}</i></strong>
           </button>
         )
@@ -41,7 +41,7 @@ export default function Podcast(props: any) {
               <iframe 
                 // width="560" 
                 // height="315" 
-                src={props.mediaSelect} 
+                src={props.podcastSelect} 
                 title="YouTube video player" 
                 // frameborder="0" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 

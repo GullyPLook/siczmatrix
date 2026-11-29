@@ -12,10 +12,11 @@ export default function Search(props: any) {
         "title",
         "artist_a",
         "artist_b"
-      ]
+      ],
+      threshold: 0.3
     });
     
-    const results = fuse.search(props.query);
+    const results = fuse.search(props.query, { limit: 30 });
     const searchResults: any = results.map(result => result.item);
 
     return (

@@ -23,6 +23,16 @@ export async function latest() {
 
 };
 
+export async function tags() {
+
+    const { data, error } = await supabase
+    .from('all_tags')
+    .select('*')
+    if (error) console.error('Error fetching items:', error)
+    else return data
+
+};
+
 /* export async function latest() {
 
     const { data, error } = await supabase
@@ -59,7 +69,7 @@ export async function personalTags(d: number) {
     const { data, error } = await supabase
     .from('tags')
     .select('*')
-    .or('type_id.in.(5,11,12), tag_id.in.(6,8,13,14,20,1476)')
+    .or('type_id.in.(5,11,12,91), tag_id.in.(6,8,13,14,20,1476)')
     .eq('id', d)
     if (error) console.error('Error fetching items:', error)
     else return data

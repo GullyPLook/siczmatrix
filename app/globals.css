@@ -231,13 +231,38 @@ button {
   outline: none;
 }
 
+.searchFieldTag {
+  width: 100%;
+  text-align: start;
+  background:  rgb(41, 48, 88);
+  color: white;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 2px solid rgb(41, 48, 88);
+  border-radius: 16px;
+  margin: 5px 0px;
+  padding: 10px;
+  outline: none;
+}
+
 input[type=text]:focus {
   border-bottom: 2px solid rgb(39, 179, 58);
 }
 
-input::placeholder {
+input.searchFieldTag[type=text]:focus {
+  border-bottom: 2px solid #9f38d6;
+}
+
+input.searchField::placeholder{
   font-style: italic;
 }
+
+input.searchFieldTag::placeholder {
+  font-style: italic;
+  font-weight: bold;
+}
+
+
 
 .searchResults {
   text-align: start;

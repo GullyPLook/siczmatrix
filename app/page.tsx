@@ -649,7 +649,7 @@ export default function Home() {
                 value={query} 
                 onChange={handleOnSearch}>
               </input>
-              <input className="searchField" type="text" placeholder="Search tag" 
+              <input className="searchFieldTag" type="text" placeholder="Search tag" 
                 value={tagQuery} 
                 onChange={handleOnTagSearch}>
               </input>

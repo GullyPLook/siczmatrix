@@ -97,12 +97,14 @@ export default function Home() {
   const handleOnSearch = (event: any) => {
     const {value} = event.target;
     setQuery(value);
+    setTagQuery("");
     setSeeSearch(true);
   };
 
    const handleOnTagSearch = (event: any) => {
     const {value} = event.target;
     setTagQuery(value);
+    setQuery("");
     setSeeTagSearch(true);
   };
 

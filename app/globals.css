@@ -262,8 +262,6 @@ input.searchFieldTag::placeholder {
   font-weight: bold;
 }
 
-
-
 .searchResults {
   text-align: start;
   margin-top: 8px;
@@ -274,6 +272,19 @@ input.searchFieldTag::placeholder {
   scrollbar-color: rgb(41, 48, 88)  transparent;
   scrollbar-width: thick;
   scrollbar-gutter: auto;
+}
+
+.searchResultsTags {
+  text-align: start;
+  margin-top: 8px;
+  min-height: auto;
+  max-height: 700px;
+  overflow: hidden;
+  overflow-y: scroll;
+  scrollbar-color: rgb(41, 48, 88)  transparent;
+  scrollbar-width: thick;
+  scrollbar-gutter: auto;
+  margin-bottom: 20px;
 }
 
 .buttonSearch {
@@ -830,7 +841,7 @@ iframe {
   scrollbar-width: thick;
   scrollbar-gutter: auto; 
   /* border: 2px, solid, rgb(39, 179, 58); */
-  margin-bottom: 10px;
+  margin-bottom: 40px;
   border-radius: 0 6px 6px 6px;
 }
 

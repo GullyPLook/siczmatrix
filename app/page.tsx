@@ -666,7 +666,7 @@ export default function Home() {
           handleSearchChange={handleSearchChange}
           />
         </div>}
-        {seeTagSearch && <div className="searchResults">
+        {seeTagSearch && <div className="searchResultsTags">
           <TagSearch 
           tagPromise={tagPromise}
           tagQuery={tagQuery}
